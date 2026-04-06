@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    {"id": "Library Entrance", "x": 0, "y": 0},
+    {"id": "Courtyard", "x": 2, "y": 1},
+    {"id": "Science Hall Entrance", "x": 5, "y": 1},
+    {"id": "Shortcut Path", "x": 3, "y": 0},
+    {"id": "Admin Office", "x": 6, "y": 2}
+  ],
+  "edges": [
+    {"from": "Library Entrance", "to": "Courtyard", "cost": 3},
+    {"from": "Courtyard", "to": "Science Hall Entrance", "cost": 4},
+    {"from": "Library Entrance", "to": "Shortcut Path", "cost": 2},
+    {"from": "Shortcut Path", "to": "Science Hall Entrance", "cost": 2},
+    {"from": "Science Hall Entrance", "to": "Admin Office", "cost": 2}
+  ]
+}
