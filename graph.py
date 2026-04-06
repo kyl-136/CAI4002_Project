@@ -1,4 +1,3 @@
-# Define Nodes for A* graph
 class Graph:
     def __init__(self):
         self.nodes = {}
@@ -24,3 +23,21 @@ class Graph:
                 "cost": cost,
                 "metadata": metadata or {}
             })
+
+    def set_edge_closed(self, from_node, to_node, closed=True):
+        for edge in self.adjacency.get(from_node, []):
+            if edge["to"] == to_node:
+                edge["metadata"]["closed"] = closed
+
+        for edge in self.adjacency.get(to_node, []):
+            if edge["to"] == from_node:
+                edge["metadata"]["closed"] = closed
+
+    def set_edge_cost(self, from_node, to_node, new_cost):
+        for edge in self.adjacency.get(from_node, []):
+            if edge["to"] == to_node:
+                edge["cost"] = new_cost
+
+        for edge in self.adjacency.get(to_node, []):
+            if edge["to"] == from_node:
+                edge["cost"] = new_cost
