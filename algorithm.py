@@ -13,7 +13,11 @@ def reconstruct_path(previous, start, goal):
         current = previous[current]
 
     path.reverse()
-    return path if path[0] == start else []
+
+    if not path or path[0] != start:
+        return []
+
+    return path
 
 # Main Djikstra algorithm
 def dijkstra(graph, start, goal):
