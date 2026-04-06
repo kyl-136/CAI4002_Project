@@ -7,10 +7,60 @@
     {"id": "Admin Office", "x": 6, "y": 2}
   ],
   "edges": [
-    {"from": "Library Entrance", "to": "Courtyard", "cost": 3},
-    {"from": "Courtyard", "to": "Science Hall Entrance", "cost": 4},
-    {"from": "Library Entrance", "to": "Shortcut Path", "cost": 2},
-    {"from": "Shortcut Path", "to": "Science Hall Entrance", "cost": 2},
-    {"from": "Science Hall Entrance", "to": "Admin Office", "cost": 2}
+    {
+      "from": "Library Entrance",
+      "to": "Courtyard",
+      "cost": 3,
+      "metadata": {
+        "closed": false,
+        "type": "sidewalk",
+        "accessible": true,
+        "indoor": false
+      }
+    },
+    {
+      "from": "Courtyard",
+      "to": "Science Hall Entrance",
+      "cost": 4,
+      "metadata": {
+        "closed": false,
+        "type": "sidewalk",
+        "accessible": true,
+        "indoor": false
+      }
+    },
+    {
+      "from": "Library Entrance",
+      "to": "Shortcut Path",
+      "cost": 2,
+      "metadata": {
+        "closed": false,
+        "type": "shortcut",
+        "accessible": true,
+        "indoor": false
+      }
+    },
+    {
+      "from": "Shortcut Path",
+      "to": "Science Hall Entrance",
+      "cost": 2,
+      "metadata": {
+        "closed": false,
+        "type": "shortcut",
+        "accessible": true,
+        "indoor": false
+      }
+    },
+    {
+      "from": "Science Hall Entrance",
+      "to": "Admin Office",
+      "cost": 2,
+      "metadata": {
+        "closed": false,
+        "type": "hallway",
+        "accessible": true,
+        "indoor": true
+      }
+    }
   ]
 }

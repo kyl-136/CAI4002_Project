@@ -1,22 +1,36 @@
-from graph import Graph
 from algorithm import dijkstra, a_star
+from data_loader import *
 
-graph = Graph()
+graph = load_graph_from_json("campus_map.json")
 
-graph.add_node("Library Entrance", 0, 0)
-graph.add_node("Courtyard", 2, 1)
-graph.add_node("Science Hall Entrance", 5, 1)
-graph.add_node("Shortcut Path", 3, 0)
-graph.add_node("Admin Office", 6, 2)
+# Result when paths are open and empty (no closure, no crowds)
+distance_d, path_d = dijkstra(graph, "Library Entrance", "Admin Office")
+distance_a, path_a = a_star(graph, "Library Entrance", "Admin Office")
 
-graph.add_edge("Library Entrance", "Courtyard", 3)
-graph.add_edge("Courtyard", "Science Hall Entrance", 4)
-graph.add_edge("Library Entrance", "Shortcut Path", 2)
-graph.add_edge("Shortcut Path", "Science Hall Entrance", 2)
-graph.add_edge("Science Hall Entrance", "Admin Office", 2)
+print("Before closure")
+print("Dijkstra:", distance_d, path_d)
+print("A*:", distance_a, path_a)
+
+
+# Block the shortcut path and show the result
+graph.set_edge_closed("Library Entrance", "Shortcut Path", True)
 
 distance_d, path_d = dijkstra(graph, "Library Entrance", "Admin Office")
 distance_a, path_a = a_star(graph, "Library Entrance", "Admin Office")
 
+print()
+print("After closure")
+print("Dijkstra:", distance_d, path_d)
+print("A*:", distance_a, path_a)
+
+
+# Increasing the path cost (i.e. there is a crowd of people on the shortcut) does the same thing
+graph.set_edge_cost("Library Entrance", "Shortcut Path", 8)
+
+distance_d, path_d = dijkstra(graph, "Library Entrance", "Admin Office")
+distance_a, path_a = a_star(graph, "Library Entrance", "Admin Office")
+
+print()
+print("Increasing Path Cost")
 print("Dijkstra:", distance_d, path_d)
 print("A*:", distance_a, path_a)
