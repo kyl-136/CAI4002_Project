@@ -1,36 +1,30 @@
 from algorithm import dijkstra, a_star
-from data_loader import *
+from data_loader import load_graph_from_json
 
 graph = load_graph_from_json("campus_map.json")
 
-# Result when paths are open and empty (no closure, no crowds)
-distance_d, path_d = dijkstra(graph, "Library Entrance", "Admin Office")
-distance_a, path_a = a_star(graph, "Library Entrance", "Admin Office")
+tests = [
+    ("Easy", "Graham Center", "SASC"),
+    ("Average", "Graham Center", "Recreation Center"),
+    ("Challenging", "Main Entrance (SW 8th St)", "FIU Stadium")
+]
 
-print("Before closure")
-print("Dijkstra:", distance_d, path_d)
-print("A*:", distance_a, path_a)
+for label, start, goal in tests:
+    d = dijkstra(graph, start, goal)
+    a = a_star(graph, start, goal)
 
+    print(f"\n=== {label} Case ===")
+    print(f"Start: {start}")
+    print(f"Goal: {goal}")
 
-# Block the shortcut path and show the result
-graph.set_edge_closed("Library Entrance", "Shortcut Path", True)
+    print("\nDijkstra:")
+    print("Distance:", d["distance"])
+    print("Path:", " -> ".join(d["path"]))
+    print("Nodes explored:", d["explored"])
+    print("Runtime:", d["runtime"])
 
-distance_d, path_d = dijkstra(graph, "Library Entrance", "Admin Office")
-distance_a, path_a = a_star(graph, "Library Entrance", "Admin Office")
-
-print()
-print("After closure")
-print("Dijkstra:", distance_d, path_d)
-print("A*:", distance_a, path_a)
-
-
-# Increasing the path cost (i.e. there is a crowd of people on the shortcut) does the same thing
-graph.set_edge_cost("Library Entrance", "Shortcut Path", 8)
-
-distance_d, path_d = dijkstra(graph, "Library Entrance", "Admin Office")
-distance_a, path_a = a_star(graph, "Library Entrance", "Admin Office")
-
-print()
-print("Increasing Path Cost")
-print("Dijkstra:", distance_d, path_d)
-print("A*:", distance_a, path_a)
+    print("\nA*:")
+    print("Distance:", a["distance"])
+    print("Path:", " -> ".join(a["path"]))
+    print("Nodes explored:", a["explored"])
+    print("Runtime:", a["runtime"])
