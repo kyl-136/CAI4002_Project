@@ -20,7 +20,8 @@ This project models the FIU campus as a graph and finds the shortest path betwee
 ## How to Run
 1. Clone the repository
 2. Open it in VS Code
-3. Run: python main.py
+3. Run: pip install requirements.txt in terminal
+4. Run: python main.py in terminal
 
 ## What It Shows
 The program runs 3 test scenarios:
