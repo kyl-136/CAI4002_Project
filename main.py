@@ -9,22 +9,27 @@ tests = [
     ("Challenging", "Main Entrance (SW 8th St)", "FIU Stadium")
 ]
 
-for label, start, goal in tests:
-    d = dijkstra(graph, start, goal)
-    a = a_star(graph, start, goal)
+modes = ["shortest", "accessible", "indoor_preferred", "avoid_shortcuts"]
 
+for label, start, goal in tests:
     print(f"\n=== {label} Case ===")
     print(f"Start: {start}")
     print(f"Goal: {goal}")
 
-    print("\nDijkstra:")
-    print("Distance:", d["distance"])
-    print("Path:", " -> ".join(d["path"]))
-    print("Nodes explored:", d["explored"])
-    print("Runtime:", d["runtime"])
+    for mode in modes:
+        d = dijkstra(graph, start, goal, mode=mode)
+        a = a_star(graph, start, goal, mode=mode)
 
-    print("\nA*:")
-    print("Distance:", a["distance"])
-    print("Path:", " -> ".join(a["path"]))
-    print("Nodes explored:", a["explored"])
-    print("Runtime:", a["runtime"])
+        print(f"\n--- Mode: {mode} ---")
+
+        print("\nDijkstra:")
+        print("Distance:", d["distance"])
+        print("Path:", " -> ".join(d["path"]) if d["path"] else "No path found")
+        print("Nodes explored:", d["explored"])
+        print("Runtime:", d["runtime"])
+
+        print("\nA*:")
+        print("Distance:", a["distance"])
+        print("Path:", " -> ".join(a["path"]) if a["path"] else "No path found")
+        print("Nodes explored:", a["explored"])
+        print("Runtime:", a["runtime"])
