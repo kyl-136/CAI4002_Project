@@ -8,11 +8,17 @@ def load_graph_from_json(filename):
     graph = Graph()
 
     for node in data["nodes"]:
+        node_metadata = dict(node.get("metadata", {}))
+        if "abbr" in node:
+            node_metadata["abbr"] = node["abbr"]
+        if "type" in node:
+            node_metadata["type"] = node["type"]
+
         graph.add_node(
             node["id"],
             node["x"],
             node["y"],
-            node.get("metadata", {})
+            node_metadata
         )
 
     for edge in data["edges"]:
