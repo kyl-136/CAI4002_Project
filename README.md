@@ -1,4 +1,4 @@
-# FIU Campus Shortest Path Finder
+# FIU Campus AI Pathfinder
 
 ## Team Members
 - Alberto Guerra
@@ -7,33 +7,105 @@
 - Javier Rojo
 
 ## Project Overview
-This project models the FIU campus as a graph and finds the shortest path between buildings using:
-- Dijkstra’s Algorithm
-- A* Search Algorithm
+This project models the FIU Modesto A. Maidique Campus (MMC) as a weighted graph and finds optimal walking paths between buildings using two classic pathfinding algorithms:
+- **Dijkstra's Algorithm**
+- **A\* Search Algorithm**
+
+The project includes an interactive visual interface built with Pygame where users can select start/goal buildings, toggle road closures, switch algorithms and traversal modes, and generate randomized scenarios by difficulty level.
+
+## File Structure
+```
+├── main.py              # Entry point — launches the visualizer
+├── visualizer.py        # Interactive Pygame GUI
+├── algorithm.py         # Dijkstra and A* implementations
+├── graph.py             # Graph data structure with snapshot/restore support
+├── data_loader.py       # Loads campus_map.json into a Graph object
+├── campus_map.json      # FIU MMC map — 18 nodes, 32 edges
+└── export_results.py    # Exports CSV results for all test scenarios
+```
 
 ## How It Works
-- Nodes = buildings (Graham Center, Green Library, etc.)
-- Edges = walkable paths
-- Weights = walking distances
-- The system can handle closed paths and reroute automatically
+
+### Graph Representation
+- **Nodes** — 18 FIU MMC buildings (Graham Center, Green Library, ECS, etc.)
+- **Edges** — Pedestrian paths with walking distances in meters as edge weights
+- **Coordinates** — X/Y positions in meters relative to Graham Center (origin 0, 0)
+- All edges are bidirectional by default
+
+### Algorithms
+Both algorithms support four traversal modes:
+| Mode | Behavior |
+|---|---|
+| `shortest` | Pure minimum distance |
+| `accessible` | Skips non-accessible paths |
+| `indoor_preferred` | Adds penalty to outdoor segments |
+| `avoid_shortcuts` | Adds penalty to shortcut-type edges |
+
+Each algorithm returns: shortest distance, full path, number of nodes explored, and runtime.
+
+### Difficulty & Obstacles
+When using the Random Scenario feature, obstacles are generated dynamically:
+- **Easy** — No closures, fully open map
+- **Average** — 1 random edge on the computed shortest path is closed, forcing a reroute
+- **Challenging** — 2–3 edges on the path are closed; occasionally no alternative route exists
+
+Obstacles are always placed on the path the algorithm would have taken, guaranteeing they affect the result every time.
 
 ## How to Run
-1. Clone the repository
-2. Open it in VS Code
-3. Run: pip install requirements.txt in terminal
-4. Run: python main.py in terminal
 
-## What It Shows
-The program runs 3 test scenarios:
-- Easy
-- Average
-- Challenging
+### Requirements
+- Python 3.8+
+- Pygame
 
-For each scenario, it outputs:
-- Shortest path
-- Total distance
-- Nodes explored
-- Runtime
+### Setup
+```bash
+# Clone the repository
+git clone https://github.com/kyl-136/CAI4002_Project
 
-## Example
-Green Library → ECS Building reroutes because the direct path is closed.
+# Install dependencies
+pip install pygame
+
+# Launch the visualizer
+python main.py
+```
+
+## Using the Visualizer
+
+| Action | How |
+|---|---|
+| Set start node | Left-click any building |
+| Set goal node | Left-click a second building |
+| Replace start | Left-click a third building |
+| Toggle a road closure | Left-click any edge (path) |
+| Cycle algorithm | Click **Algorithm** button or press `Space` |
+| Cycle mode | Click **Mode** button or press `Tab` |
+| Cycle difficulty | Click **Difficulty** button or press `D` |
+| Generate random scenario | Click **🎲 Random Scenario** or press `Enter` |
+| Clear added closures | Click **Clear added obstructions** or press `C` |
+| Reset selection | Click **Reset start / goal** or press `R` |
+
+### Color Legend
+- 🟢 **Green node** — Start
+- 🟡 **Yellow node** — Goal
+- 🔵 **Blue edge** — Current path
+- 🔴 **Red edge** — Closed / blocked path
+
+## Test Scenarios
+The following predefined scenarios are used for evaluation (also available via `export_results.py`):
+
+| Difficulty | Start | Goal |
+|---|---|---|
+| Easy | Graham Center | SASC |
+| Average | Graham Center | Recreation Center |
+| Challenging | Main Entrance (SW 8th St) | FIU Stadium |
+| Closed Path Check | Green Library | ECS Building |
+
+## Output Metrics
+For every run the system reports:
+- **Distance** — total walking distance in meters
+- **Path** — ordered list of buildings from start to goal
+- **Nodes explored** — how many nodes each algorithm visited
+- **Runtime** — execution time in milliseconds
+
+## GitHub
+[https://github.com/kyl-136/CAI4002_Project](https://github.com/kyl-136/CAI4002_Project)
