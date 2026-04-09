@@ -1,0 +1,23 @@
+{
+  "_comment": "FIU Modesto A. Maidique Campus (MMC) - Pedestrian Path Graph. Coordinates are in meters relative to Graham Center (origin 0,0). X = East(+)/West(-), Y = North(+)/South(-). Edge costs are estimated walking distances in meters.",
+  "nodes": [
+    {"id": "Graham Center",            "x":    0, "y":    0,  "abbr": "GC",   "type": "academic_hub"},
+    {"id": "Green Library",            "x": 25,  "y":   69,  "abbr": "GL",   "type": "library"},
+    {"id": "Ryder Business Building",  "x": -260, "y":  80,  "abbr": "RB",   "type": "academic"},
+    {"id": "Primera Casa",             "x": -79,  "y":   -78,  "abbr": "PC",   "type": "academic"},
+    {"id": "Owa Ehan",                 "x": -14,  "y": 139,  "abbr": "OE",   "type": "academic"},
+    {"id": "ECS Building",             "x": -89, "y": 221,  "abbr": "ECS",  "type": "academic"},
+    {"id": "CARTA",                    "x": -208,  "y": 209,  "abbr": "CA",   "type": "academic"},
+    {"id": "University Health Services","x": -315, "y":  -37,  "abbr": "UHS",  "type": "services"},
+    {"id": "WPAC",                     "x": 8, "y":  -333,  "abbr": "WPAC", "type": "arts"},
+    {"id": "Wertheim Conservatory",    "x": 90, "y":  300,  "abbr": "WC",   "type": "arts"},
+    {"id": "Frost Art Museum",         "x": -27, "y":  -220,  "abbr": "FAM",  "type": "arts"},
+    {"id": "Recreation Center",        "x":  -426, "y":  -46,  "abbr": "WRC",  "type": "recreation"},
+    {"id": "FIU Stadium",              "x":  -331, "y":  -288,  "abbr": "STA",  "type": "recreation"},
+    {"id": "Panther Residence Hall",   "x":  -296, "y": -232,  "abbr": "PH",  "type": "housing"},
+    {"id": "SASC",                     "x":  101, "y":   -56,  "abbr": "SASC", "type": "services"},
+    {"id": "Main Entrance (SW 8th St)","x":  -267, "y":  339,  "abbr": "ENT",  "type": "entrance"},
+    {"id": "Deuxieme Maison",          "x": -150, "y":   -27,  "abbr": "DM",   "type": "academic"},
+    {"id": "MARC",                     "x":  -27, "y":  -159,  "abbr": "MARC", "type": "research"}
+  ]
+}
