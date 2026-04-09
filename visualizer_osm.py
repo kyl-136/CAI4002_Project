@@ -48,7 +48,7 @@ font_medium = pygame.font.SysFont("arial", 24)
 font_large = pygame.font.SysFont("arial", 30, bold=True)
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
-osm_path = os.path.join(base_dir, "assets", "mapSmall.osm")
+osm_path = os.path.join(base_dir, "assets", "correctedOSMmap.osm")
 places_path = os.path.join(base_dir, "campus_map2.json")
 
 graph = load_graph_from_osm(osm_path)
@@ -60,6 +60,9 @@ mode_index = 0
 start_place = None
 goal_place = None
 result = None
+
+background_map = pygame.image.load(os.path.join(base_dir, "assets/correctedFIUmap.png")).convert()
+background_map = pygame.transform.scale(background_map, (MAP_WIDTH, HEIGHT))
 
 
 def get_unique_edges(g):
@@ -78,31 +81,43 @@ def get_unique_edges(g):
     return edges
 
 
-def build_transform(g):
-    xs = [data["x"] for data in g.nodes.values()]
-    ys = [data["y"] for data in g.nodes.values()]
+# def build_transform(g):
+#     xs = [data["x"] for data in g.nodes.values()]
+#     ys = [data["y"] for data in g.nodes.values()]
+#
+#     min_x, max_x = min(xs), max(xs)
+#     min_y, max_y = min(ys), max(ys)
+#
+#     padding = 30
+#     usable_width = MAP_WIDTH - 2 * padding
+#     usable_height = HEIGHT - 2 * padding
+#
+#     graph_width = max_x - min_x if max_x != min_x else 1
+#     graph_height = max_y - min_y if max_y != min_y else 1
+#
+#     scale = min(usable_width / graph_width, usable_height / graph_height)
+#
+#     def to_screen(x, y):
+#         sx = padding + (x - min_x) * scale
+#         sy = HEIGHT - padding - (y - min_y) * scale
+#         return int(sx), int(sy)
+#
+#     return to_screen
 
-    min_x, max_x = min(xs), max(xs)
-    min_y, max_y = min(ys), max(ys)
+# background_map = pygame.image.load(os.path.join(base_dir, "assets", "fiumap.png")).convert()
 
-    padding = 30
-    usable_width = MAP_WIDTH - 2 * padding
-    usable_height = HEIGHT - 2 * padding
+# Start with these values and tune them until the walkways line up
+OSM_SCALE = 0.9
+OSM_OFFSET_X = 520
+OSM_OFFSET_Y = 440
 
-    graph_width = max_x - min_x if max_x != min_x else 1
-    graph_height = max_y - min_y if max_y != min_y else 1
-
-    scale = min(usable_width / graph_width, usable_height / graph_height)
-
-    def to_screen(x, y):
-        sx = padding + (x - min_x) * scale
-        sy = HEIGHT - padding - (y - min_y) * scale
-        return int(sx), int(sy)
-
-    return to_screen
+def to_screen(x, y):
+    sx = x * OSM_SCALE + OSM_OFFSET_X
+    sy = OSM_OFFSET_Y - y * OSM_SCALE
+    return int(sx), int(sy)
 
 
-to_screen = build_transform(graph)
+# to_screen = build_transform(graph)
 
 node_positions = {
     node_id: to_screen(data["x"], data["y"])
@@ -356,6 +371,7 @@ run_selected_algorithm()
 running = True
 while running:
     screen.fill(BACKGROUND)
+    screen.blit(background_map, (0, 0))
     draw_title()
 
     path_edges = get_path_edges(result["path"]) if result and result.get("path") else set()
