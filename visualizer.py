@@ -50,6 +50,8 @@ base_dir = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals()
 json_path = os.path.join(base_dir, "campus_map.json")
 graph = load_graph_from_json(json_path)
 
+background_map = pygame.image.load(os.path.join(base_dir, "assets/fiumap.png")).convert()
+background_map = pygame.transform.scale(background_map, (MAP_WIDTH, HEIGHT))
 
 def get_unique_edges(g):
     seen = set()
@@ -114,10 +116,8 @@ def build_transform(g):
     return to_screen
 
 
-to_screen = build_transform(graph)
-
 node_positions = {
-    node_id: to_screen(data["x"], data["y"])
+    node_id: (int(data["x"]), int(data["y"]))
     for node_id, data in graph.nodes.items()
 }
 
@@ -213,47 +213,90 @@ def get_edge_under_mouse(pos):
     closest_distance = float("inf")
 
     for from_node, to_node in get_unique_edges(graph):
-        ax, ay = node_positions[from_node]
-        bx, by = node_positions[to_node]
-        dist = distance_point_to_segment(px, py, ax, ay, bx, by)
-        if dist < closest_distance:
-            closest_distance = dist
-            closest_edge = (from_node, to_node)
+        points = get_edge_draw_points(from_node, to_node)
+
+        for i in range(len(points) - 1):
+            ax, ay = points[i]
+            bx, by = points[i + 1]
+            dist = distance_point_to_segment(px, py, ax, ay, bx, by)
+
+            if dist < closest_distance:
+                closest_distance = dist
+                closest_edge = (from_node, to_node)
 
     if closest_distance <= EDGE_CLICK_THRESHOLD:
         return closest_edge
     return None
 
 
-def get_path_edges(path):
+def get_path_segments(path):
     if not path or len(path) < 2:
-        return set()
-    return {
-        tuple(sorted((path[i], path[i + 1])))
+        return []
+    return [
+        (path[i], path[i + 1])
         for i in range(len(path) - 1)
-    }
+    ]
+
+def get_edge_draw_points(from_node, to_node):
+    ax, ay = node_positions[from_node]
+    bx, by = node_positions[to_node]
+
+    route_points = []
+
+    for edge in graph.adjacency.get(from_node, []):
+        if edge["to"] == to_node:
+            route_points = edge["metadata"].get("route", [])
+            break
+
+    points = [(ax, ay)]
+
+    for point in route_points:
+        px, py = point
+        points.append((int(px), int(py)))
+
+    points.append((bx, by))
+    return points
 
 
-def draw_edges(path_edges):
-    for from_node, to_node in get_unique_edges(graph):
-        ax, ay = node_positions[from_node]
-        bx, by = node_positions[to_node]
-        edge_key = tuple(sorted((from_node, to_node)))
-        closed = is_edge_closed(graph, from_node, to_node)
+def draw_edges(path_segments):
+    path_segment_set = set(path_segments)
+    drawn = set()
 
-        color = CLOSED_EDGE_COLOR if closed else EDGE_COLOR
-        width = EDGE_WIDTH
+    for from_node, neighbors in graph.adjacency.items():
+        for edge in neighbors:
+            to_node = edge["to"]
+            undirected_key = tuple(sorted((from_node, to_node)))
 
-        if edge_key in path_edges and not closed:
-            color = PATH_COLOR
-            width = PATH_WIDTH
+            if undirected_key in drawn:
+                continue
+            drawn.add(undirected_key)
 
-        pygame.draw.line(screen, color, (ax, ay), (bx, by), width)
+            closed = edge["metadata"].get("closed", False)
+            color = CLOSED_EDGE_COLOR if closed else EDGE_COLOR
+            width = EDGE_WIDTH
 
-        if closed:
-            mid_x = (ax + bx) // 2
-            mid_y = (ay + by) // 2
-            pygame.draw.circle(screen, CLOSED_EDGE_COLOR, (mid_x, mid_y), 6)
+            draw_from = from_node
+            draw_to = to_node
+
+            if not closed:
+                if (from_node, to_node) in path_segment_set:
+                    color = PATH_COLOR
+                    width = PATH_WIDTH
+                    draw_from, draw_to = from_node, to_node
+                elif (to_node, from_node) in path_segment_set:
+                    color = PATH_COLOR
+                    width = PATH_WIDTH
+                    draw_from, draw_to = to_node, from_node
+
+            points = get_edge_draw_points(draw_from, draw_to)
+
+            if len(points) >= 2:
+                pygame.draw.lines(screen, color, False, points, width)
+
+            if closed:
+                mid_index = len(points) // 2
+                mid_x, mid_y = points[mid_index]
+                pygame.draw.circle(screen, CLOSED_EDGE_COLOR, (mid_x, mid_y), 6)
 
 
 def draw_nodes():
@@ -276,6 +319,44 @@ def draw_nodes():
 
 def draw_title():
     draw_text("Campus Map", font_large, TITLE_COLOR, 24, 20)
+
+def get_mouse_cartesian_coords():
+    mx, my = pygame.mouse.get_pos()
+
+    if mx >= MAP_WIDTH:
+        return None
+
+    center_x = MAP_WIDTH // 2
+    center_y = HEIGHT // 2
+
+    cart_x = mx - center_x
+    cart_y = center_y - my
+
+    return cart_x + 520, cart_y - 450
+
+
+def draw_mouse_coordinates():
+    coords = get_mouse_cartesian_coords()
+    if coords is None:
+        text = "Mouse: outside map"
+    else:
+        x, y = coords
+        text = f"Mouse: ({x}, {y})"
+
+    padding_x = 12
+    padding_y = 10
+    text_surface = font.render(text, True, TEXT_COLOR)
+    text_rect = text_surface.get_rect()
+    box_rect = pygame.Rect(
+        20,
+        58,
+        text_rect.width + padding_x * 2,
+        text_rect.height + padding_y * 2
+    )
+
+    pygame.draw.rect(screen, INFO_BG, box_rect, border_radius=10)
+    pygame.draw.rect(screen, BUTTON_BORDER, box_rect, width=2, border_radius=10)
+    screen.blit(text_surface, (box_rect.x + padding_x, box_rect.y + padding_y))
 
 
 def draw_panel():
@@ -418,10 +499,12 @@ run_selected_algorithm()
 running = True
 while running:
     screen.fill(BACKGROUND)
+    screen.blit(background_map, (0, 0))
     draw_title()
+    draw_mouse_coordinates()
 
-    path_edges = get_path_edges(result["path"]) if result and result.get("path") else set()
-    draw_edges(path_edges)
+    path_segments = get_path_segments(result["path"]) if result and result.get("path") else []
+    draw_edges(path_segments)
     draw_nodes()
     draw_legend()
     draw_panel()

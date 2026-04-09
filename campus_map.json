@@ -1,110 +1,103 @@
 {
   "_comment": "FIU Modesto A. Maidique Campus (MMC) - Pedestrian Path Graph. Coordinates are in meters relative to Graham Center (origin 0,0). X = East(+)/West(-), Y = North(+)/South(-). Edge costs are estimated walking distances in meters.",
   "nodes": [
-    {"id": "Graham Center",            "x":    0, "y":    0,  "abbr": "GC",   "type": "academic_hub"},
-    {"id": "Green Library",            "x": -91,  "y":   69,  "abbr": "GL",   "type": "library"},
-    {"id": "Ryder Business Building",  "x": -260, "y":  80,  "abbr": "RB",   "type": "academic"},
-    {"id": "Primera Casa",             "x": -79,  "y":   -78,  "abbr": "PC",   "type": "academic"},
-    {"id": "Owa Ehan",                 "x": -14,  "y": 139,  "abbr": "OE",   "type": "academic"},
-    {"id": "ECS Building",             "x": -89, "y": 221,  "abbr": "ECS",  "type": "academic"},
-    {"id": "CARTA",                    "x": -208,  "y": 209,  "abbr": "CA",   "type": "academic"},
-    {"id": "University Health Services","x": -315, "y":  -37,  "abbr": "UHS",  "type": "services"},
-    {"id": "WPAC",                     "x": 8, "y":  -333,  "abbr": "WPAC", "type": "arts"},
-    {"id": "Wertheim Conservatory",    "x": -28, "y":  241,  "abbr": "WC",   "type": "arts"},
-    {"id": "Frost Art Museum",         "x": -27, "y":  -220,  "abbr": "FAM",  "type": "arts"},
-    {"id": "Recreation Center",        "x":  -426, "y":  -46,  "abbr": "WRC",  "type": "recreation"},
-    {"id": "FIU Stadium",              "x":  -331, "y":  -288,  "abbr": "STA",  "type": "recreation"},
-    {"id": "Panther Residence Hall",   "x":  -296, "y": -232,  "abbr": "PH",  "type": "housing"},
-    {"id": "SASC",                     "x":  101, "y":   -56,  "abbr": "SASC", "type": "services"},
-    {"id": "Main Entrance (SW 8th St)","x":  -267, "y":  339,  "abbr": "ENT",  "type": "entrance"},
-    {"id": "Deuxieme Maison",          "x": -150, "y":   -27,  "abbr": "DM",   "type": "academic"},
-    {"id": "MARC",                     "x":  -27, "y":  -159,  "abbr": "MARC", "type": "research"}
+    {"id": "Graham Center",            "x":    653, "y":    380,  "abbr": "GC",   "type": "academic_hub"},
+    {"id": "Green Library",            "x": 550,  "y":   280,  "abbr": "GL",   "type": "library"},
+    {"id": "Ryder Business Building",  "x": 344, "y":  257,  "abbr": "RB",   "type": "academic"},
+    {"id": "Primera Casa",             "x": 550,  "y":   480,  "abbr": "PC",   "type": "academic"},
+    {"id": "Owa Ehan",                 "x": 640,  "y": 190,  "abbr": "OE",   "type": "academic"},
+    {"id": "ECS Building",             "x": 550, "y": 75,  "abbr": "ECS",  "type": "academic"},
+    {"id": "CARTA",                    "x": 257,  "y": 175,  "abbr": "CA",   "type": "academic"},
+    {"id": "University Health Services","x": 281, "y":  410,  "abbr": "UHS",  "type": "services"},
+    {"id": "WPAC",                     "x": 687, "y":  793,  "abbr": "WPAC", "type": "arts"},
+    {"id": "Wertheim Conservatory",    "x": 622, "y":  57,  "abbr": "WC",   "type": "arts"},
+    {"id": "Frost Art Museum",         "x": 625, "y":  667,  "abbr": "FAM",  "type": "arts"},
+    {"id": "Recreation Center",        "x":  136, "y":  408,  "abbr": "WRC",  "type": "recreation"},
+    {"id": "FIU Stadium",              "x":  182, "y":  805,  "abbr": "STA",  "type": "recreation"},
+    {"id": "Panther Residence Hall",   "x":  300, "y": 670,  "abbr": "PH",  "type": "housing"},
+    {"id": "SASC",                     "x":  780, "y":   445,  "abbr": "SASC", "type": "services"},
+    {"id": "Main Entrance (SW 8th St)","x":  337, "y":  40,  "abbr": "ENT",  "type": "entrance"},
+    {"id": "Deuxieme Maison",          "x": 480, "y":   405,  "abbr": "DM",   "type": "academic"},
+    {"id": "MARC",                     "x":  627, "y":  580,  "abbr": "MARC", "type": "research"}
   ],
   "edges": [
     {
       "from": "Graham Center",
       "to": "Green Library",
       "cost": 150,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[640, 315], [555, 314]]}
     },
     {
       "from": "Graham Center",
       "to": "Primera Casa",
       "cost": 160,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[655, 500]]}
     },
     {
       "from": "Graham Center",
       "to": "SASC",
       "cost": 120,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[655, 500]]}
     },
     {
       "from": "Graham Center",
       "to": "Owa Ehan",
       "cost": 120,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[636, 300], [621, 260]]}
     },
     {
       "from": "Green Library",
       "to": "Deuxieme Maison",
       "cost": 60,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[545, 315], [480, 315]]}
     },
     {
       "from": "Green Library",
       "to": "Wertheim Conservatory",
       "cost": 220,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[552, 242], [606, 244], [610, 103]]}
     },
     {
       "from": "Green Library",
       "to": "ECS Building",
       "cost": 230,
-      "metadata": {"closed": true, "type": "sidewalk", "accessible": true, "indoor": false,
-                   "_note": "Closed for construction — algorithm must reroute via Deuxieme Maison"}
+      "metadata": {"closed": true, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[552, 242], [526, 193], [533, 135]]}
     },
     {
       "from": "Ryder Business Building",
       "to": "ECS Building",
       "cost": 120,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[371, 232], [367, 136], [533, 135]]}
     },
     {
       "from": "Ryder Business Building",
       "to": "University Health Services",
       "cost": 180,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[354, 285], [368, 299], [373, 397]]}
     },
     {
       "from": "Ryder Business Building",
       "to": "Green Library",
       "cost": 150,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[354, 285], [368, 299], [388, 294],[431, 316]]}
     },
     {
       "from": "Ryder Business Building",
       "to": "CARTA",
       "cost": 130,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[337, 235]]}
     },
     {
       "from": "Primera Casa",
       "to": "SASC",
       "cost": 60,
-      "metadata": {"closed": false, "type": "shortcut", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "shortcut", "accessible": true, "indoor": false, "route":  [[655, 500]]}
     },
     {
       "from": "Primera Casa",
       "to": "University Health Services",
       "cost": 100,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
-    },
-    {
-      "from": "ECS Building",
-      "to": "CARTA",
-      "cost": 150,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[480, 472], [480, 456], [432, 465], [399, 486], [349, 461], [296, 472]]}
     },
     {
       "from": "University Health Services",
@@ -116,7 +109,7 @@
       "from": "University Health Services",
       "to": "Deuxieme Maison",
       "cost": 150,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[296, 472], [349, 461], [399, 486], [432, 465], [480, 456]]}
     },
     {
       "from": "University Health Services",
@@ -140,79 +133,67 @@
       "from": "MARC",
       "to": "Panther Residence Hall",
       "cost": 200,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[610, 565], [546, 569], [490, 627], [467, 602], [351, 614]]}
     },
     {
       "from": "Recreation Center",
       "to": "FIU Stadium",
       "cost": 200,
-      "metadata": {"closed": false, "type": "trail", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "trail", "accessible": true, "indoor": false, "route":  [[154, 513], [187, 554], [203, 621], [185, 708]]}
     },
     {
       "from": "FIU Stadium",
       "to": "Panther Residence Hall",
       "cost": 300,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[272, 740], [283, 692]]}
     },
     {
       "from": "Main Entrance (SW 8th St)",
       "to": "CARTA",
       "cost": 290,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
-    },
-    {
-      "from": "Main Entrance (SW 8th St)",
-      "to": "University Health Services",
-      "cost": 360,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[319, 134], [253, 135], [248, 123], [216, 128], [215, 162]]}
     },
     {
       "from": "Main Entrance (SW 8th St)",
       "to": "Recreation Center",
-      "cost": 400,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "cost": 800,
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[319, 134], [253, 135], [248, 123], [217, 236], [148, 264]]}
     },
     {
       "from": "Wertheim Conservatory",
       "to": "ECS Building",
       "cost": 250,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[640, 57], [637, 31], [601, 23], [553, 38]]}
     },
     {
       "from": "Wertheim Conservatory",
       "to": "Owa Ehan",
       "cost": 200,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[645, 55]]}
     },
     {
       "from": "WPAC",
       "to": "Frost Art Museum",
       "cost": 50,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[636, 712]]}
     },
     {
       "from": "Panther Residence Hall",
       "to": "WPAC",
       "cost": 150,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
-    },
-    {
-      "from": "FIU Stadium",
-      "to": "WPAC",
-      "cost": 150,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[351, 614], [467, 602], [514, 650], [527, 745], [638, 712]]}
     },
     {
       "from": "Deuxieme Maison",
       "to": "Ryder Business Building",
       "cost": 300,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[482, 315], [431, 316], [388, 294], [368, 299]]}
     },
     {
       "from": "Deuxieme Maison",
       "to": "Primera Casa",
       "cost": 60,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false, "route":  [[481, 471]]}
     }
   ]
 }
