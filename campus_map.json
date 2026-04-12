@@ -1,24 +1,24 @@
 {
   "_comment": "FIU Modesto A. Maidique Campus (MMC) - Pedestrian Path Graph. Coordinates are in meters relative to Graham Center (origin 0,0). X = East(+)/West(-), Y = North(+)/South(-). Edge costs are estimated walking distances in meters.",
   "nodes": [
-    {"id": "Graham Center",            "x":    0, "y":    0,  "abbr": "GC",   "type": "academic_hub"},
-    {"id": "Green Library",            "x": -91,  "y":   69,  "abbr": "GL",   "type": "library"},
-    {"id": "Ryder Business Building",  "x": -260, "y":  80,  "abbr": "RB",   "type": "academic"},
-    {"id": "Primera Casa",             "x": -79,  "y":   -78,  "abbr": "PC",   "type": "academic"},
-    {"id": "Owa Ehan",                 "x": -14,  "y": 139,  "abbr": "OE",   "type": "academic"},
-    {"id": "ECS Building",             "x": -89, "y": 221,  "abbr": "ECS",  "type": "academic"},
-    {"id": "CARTA",                    "x": -208,  "y": 209,  "abbr": "CA",   "type": "academic"},
-    {"id": "University Health Services","x": -315, "y":  -37,  "abbr": "UHS",  "type": "services"},
-    {"id": "WPAC",                     "x": 8, "y":  -333,  "abbr": "WPAC", "type": "arts"},
-    {"id": "Wertheim Conservatory",    "x": -28, "y":  241,  "abbr": "WC",   "type": "arts"},
-    {"id": "Frost Art Museum",         "x": -27, "y":  -220,  "abbr": "FAM",  "type": "arts"},
-    {"id": "Recreation Center",        "x":  -426, "y":  -46,  "abbr": "WRC",  "type": "recreation"},
-    {"id": "FIU Stadium",              "x":  -331, "y":  -288,  "abbr": "STA",  "type": "recreation"},
-    {"id": "Panther Residence Hall",   "x":  -296, "y": -232,  "abbr": "PH",  "type": "housing"},
-    {"id": "SASC",                     "x":  101, "y":   -56,  "abbr": "SASC", "type": "services"},
-    {"id": "Main Entrance (SW 8th St)","x":  -267, "y":  339,  "abbr": "ENT",  "type": "entrance"},
-    {"id": "Deuxieme Maison",          "x": -150, "y":   -27,  "abbr": "DM",   "type": "academic"},
-    {"id": "MARC",                     "x":  -27, "y":  -159,  "abbr": "MARC", "type": "research"}
+    {"id": "Graham Center", "x": 0, "y": 0, "abbr": "GC", "type": "academic_hub"},
+    {"id": "Green Library", "x": -91, "y": 69, "abbr": "GL", "type": "library"},
+    {"id": "Ryder Business Building", "x": -260, "y": 80, "abbr": "RB", "type": "academic"},
+    {"id": "Primera Casa", "x": -79, "y": -78, "abbr": "PC", "type": "academic"},
+    {"id": "Owa Ehan", "x": -14, "y": 139, "abbr": "OE", "type": "academic"},
+    {"id": "ECS Building", "x": -89, "y": 221, "abbr": "ECS", "type": "academic"},
+    {"id": "CARTA", "x": -208, "y": 209, "abbr": "CA", "type": "academic"},
+    {"id": "University Health Services", "x": -315, "y": -37, "abbr": "UHS", "type": "services"},
+    {"id": "WPAC", "x": 8, "y": -333, "abbr": "WPAC", "type": "arts"},
+    {"id": "Wertheim Conservatory", "x": -28, "y": 241, "abbr": "WC", "type": "arts"},
+    {"id": "Frost Art Museum", "x": -27, "y": -220, "abbr": "FAM", "type": "arts"},
+    {"id": "Recreation Center", "x": -426, "y": -46, "abbr": "WRC", "type": "recreation"},
+    {"id": "FIU Stadium", "x": -331, "y": -288, "abbr": "STA", "type": "recreation"},
+    {"id": "Panther Residence Hall", "x": -296, "y": -232, "abbr": "PH", "type": "housing"},
+    {"id": "SASC", "x": 101, "y": -56, "abbr": "SASC", "type": "services"},
+    {"id": "Main Entrance (SW 8th St)", "x": -267, "y": 339, "abbr": "ENT", "type": "entrance"},
+    {"id": "Deuxieme Maison", "x": -150, "y": -27, "abbr": "DM", "type": "academic"},
+    {"id": "MARC", "x": -27, "y": -159, "abbr": "MARC", "type": "research"}
   ],
   "edges": [
     {
@@ -43,13 +43,13 @@
       "from": "Graham Center",
       "to": "Owa Ehan",
       "cost": 120,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "indoor_connector", "accessible": true, "indoor": true}
     },
     {
       "from": "Green Library",
       "to": "Deuxieme Maison",
       "cost": 60,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "indoor_connector", "accessible": true, "indoor": true}
     },
     {
       "from": "Green Library",
@@ -61,8 +61,13 @@
       "from": "Green Library",
       "to": "ECS Building",
       "cost": 230,
-      "metadata": {"closed": true, "type": "sidewalk", "accessible": true, "indoor": false,
-                   "_note": "Closed for construction — algorithm must reroute via Deuxieme Maison"}
+      "metadata": {
+        "closed": true,
+        "type": "sidewalk",
+        "accessible": true,
+        "indoor": false,
+        "_note": "Closed for construction — algorithm must reroute via Deuxieme Maison"
+      }
     },
     {
       "from": "Ryder Business Building",
@@ -92,7 +97,7 @@
       "from": "Primera Casa",
       "to": "SASC",
       "cost": 60,
-      "metadata": {"closed": false, "type": "shortcut", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "shortcut", "accessible": false, "indoor": false}
     },
     {
       "from": "Primera Casa",
@@ -110,7 +115,7 @@
       "from": "University Health Services",
       "to": "Recreation Center",
       "cost": 150,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "trail", "accessible": false, "indoor": false}
     },
     {
       "from": "University Health Services",
@@ -146,7 +151,7 @@
       "from": "Recreation Center",
       "to": "FIU Stadium",
       "cost": 200,
-      "metadata": {"closed": false, "type": "trail", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "trail", "accessible": false, "indoor": false}
     },
     {
       "from": "FIU Stadium",
@@ -182,13 +187,13 @@
       "from": "Wertheim Conservatory",
       "to": "Owa Ehan",
       "cost": 200,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "indoor_connector", "accessible": true, "indoor": true}
     },
     {
       "from": "WPAC",
       "to": "Frost Art Museum",
       "cost": 50,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "shortcut", "accessible": true, "indoor": false}
     },
     {
       "from": "Panther Residence Hall",
@@ -212,7 +217,7 @@
       "from": "Deuxieme Maison",
       "to": "Primera Casa",
       "cost": 60,
-      "metadata": {"closed": false, "type": "sidewalk", "accessible": true, "indoor": false}
+      "metadata": {"closed": false, "type": "shortcut", "accessible": true, "indoor": false}
     }
   ]
 }
